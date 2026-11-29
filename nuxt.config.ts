@@ -1,11 +1,21 @@
 // Server proxy mode has no login, so there is nothing for the route guards to unlock
 const useServerProxy = process.env.MONGOCAMP_USE_SERVER_PROXY === 'true'
+// The MongoCamp API runs inside this app's Nitro unless MONGOCAMP_EXTERNAL=true points it at MONGOCAMP_URL
+const useExternalServer = process.env.MONGOCAMP_EXTERNAL === 'true'
 
 export default defineNuxtConfig({
   modules: [
     '@sfxcode/nuxt-ui-mongocamp',
     '@nuxt/fonts',
   ],
+  $development: {
+    runtimeConfig: {
+      consoleAdmin: {
+        userId: process.env.MONGOCAMP_ADMIN_USER ?? '',
+        password: process.env.MONGOCAMP_ADMIN_PASSWORD ?? '',
+      },
+    },
+  },
   ssr: false,
   devtools: { enabled: true },
   app: {
@@ -15,6 +25,12 @@ export default defineNuxtConfig({
     },
   },
   css: ['~/assets/css/main.css'],
+  // The administrator that server/plugins/mongocamp-admin.ts creates in the embedded database (server only).
+  // Empty in a build, set by NUXT_CONSOLE_ADMIN_USER_ID / NUXT_CONSOLE_ADMIN_PASSWORD when the server starts;
+  // in development the .env admin, so sign-in and scripts/shots.mjs work against a fresh database
+  runtimeConfig: {
+    consoleAdmin: { userId: '', password: '' },
+  },
   compatibilityDate: 'latest',
   vite: {
     optimizeDeps: {
@@ -50,8 +66,14 @@ export default defineNuxtConfig({
       { code: 'de', name: 'Deutsch', file: 'de.json' },
     ],
   },
+  // Embedded: the MongoCamp API at /api/mongocamp-server, on the MongoDB of CONNECTION_HOST / CONNECTION_PORT
+  // (default localhost:27017) or NUXT_MONGOCAMP_SERVER_CONNECTION_URI
   mongocamp: {
-    url: process.env.MONGOCAMP_URL,
+    url: useExternalServer ? process.env.MONGOCAMP_URL : '',
+    server: {
+      enabled: !useExternalServer,
+      config: { CONNECTION_DATABASE: process.env.CONNECTION_DATABASE ?? 'mongocamp-server-management' },
+    },
     // Server proxy mode only; stays on the server
     apiKey: process.env.MONGOCAMP_API_KEY,
     paginationSize: 1000,

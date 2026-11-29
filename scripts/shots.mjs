@@ -51,7 +51,8 @@ const targets = flag('all')
   ? ROUTES.filter(r => login || r.role === 'guest')
   : args.filter(a => !a.startsWith('--')).map(route => ({ route, role: login ? 'admin' : 'guest' }))
 
-const env = Object.fromEntries(
+// The environment wins over .env, e.g. for a one-off admin of a scratch database
+const env = Object.assign(Object.fromEntries(
   readFileSync(fileURLToPath(new URL('../.env', import.meta.url)), 'utf8')
     .split('\n')
     .filter(line => line.includes('=') && !line.startsWith('#'))
@@ -59,7 +60,7 @@ const env = Object.fromEntries(
       const index = line.indexOf('=')
       return [line.slice(0, index).trim(), line.slice(index + 1).trim().replace(/^["']|["']$/g, '')]
     }),
-)
+), process.env)
 
 const base = value('base', 'http://localhost:3000')
 const widths = list('widths', value('width', '1440')).map(Number)
