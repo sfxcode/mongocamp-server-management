@@ -58,7 +58,7 @@
       "jobsText": "Geplante Hintergrundjobs",
       "databasesText": "Datenbanken dieses Servers und ihre Größe",
       "serverText": "MongoDB-Version, Last und Fähigkeiten",
-      "settingsText": "Plugins, Cluster und Konfiguration"
+      "settingsText": "Cluster und Konfiguration"
     },
     "testData": {
       "title": "Demodaten",
