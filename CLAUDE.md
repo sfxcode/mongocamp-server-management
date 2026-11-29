@@ -12,7 +12,7 @@ auth and route guards; this app supplies the layout, theme, navigation additions
 Stack: Nuxt 4.7 (`app/` directory), SPA only (`ssr: false`), Nitro 3 / h3 2, Nuxt UI dashboard components, Tailwind,
 `@nuxtjs/i18n`, pnpm. Nuxt UI, i18n and FormKit all arrive through the module; `package.json` lists only the module,
 `nuxt`, `nitro` and `h3` (Nitro 3 is the module's peer dependency; Nuxt picks the Nitro major from the app's
-dependencies) and `@nuxt/fonts` (IBM Plex Sans / IBM Plex Mono, named in `main.css`, loading options in `nuxt.config.ts`).
+dependencies), `evlog` (server logging) and `@nuxt/fonts` (IBM Plex Sans / IBM Plex Mono, named in `main.css`, loading options in `nuxt.config.ts`).
 
 Server baseline: **MongoCamp server 2.2** (`mongocamp-nitro-server` of `@sfxcode/nuxt-mongocamp-server`, via module 2.1).
 By default it runs **embedded** in this app's Nitro at `/api/mongocamp-server`, on the local MongoDB
@@ -67,6 +67,12 @@ Two auth modes, switched in `nuxt.config.ts`:
 
 Server code is Nitro 3: `definePlugin` from `nitro`, `useNitroHooks` from `nitro/app`, `useRuntimeConfig` from
 `nitro/runtime-config`, h3 2 (`event.req.headers.get(...)`); never `nitropack` or `defineNitroPlugin`.
+
+Logging is [evlog](https://www.evlog.dev) (`evlog/nuxt`, options under `evlog` in `nuxt.config.ts`): one wide event per
+`/api/**` request, which the embedded MongoCamp server enriches with its `mongocamp` fields. In a request, add
+context with `useLogger(event).set({...})`; outside one (plugins, startup), use `log` from `evlog` with a structured
+object (`log.info({ action: '…', … })`). Never `console.*` in server code. The client side of evlog is off
+(`client: false`) and evlog's error handler is off, so the MongoCamp API keeps its own error responses.
 
 ## Architecture
 

@@ -1,3 +1,4 @@
+import { log } from 'evlog'
 import { definePlugin } from 'nitro'
 import { useRuntimeConfig } from 'nitro/runtime-config'
 
@@ -20,11 +21,11 @@ export default definePlugin(async () => {
     }
     else {
       await holder.addUser({ userId, password, apiKey: null, roles: ['adminRole'] })
-      console.info(`[console] created the administrator ${userId} in the embedded database`)
+      log.info({ action: 'console-admin', result: 'created', userId })
     }
   }
   catch (error) {
     // Preparing the administrator must never stop the application
-    console.warn('[console] could not prepare the administrator:', error instanceof Error ? error.message : error)
+    log.warn({ action: 'console-admin', result: 'failed', userId, error: error instanceof Error ? error.message : String(error) })
   }
 })

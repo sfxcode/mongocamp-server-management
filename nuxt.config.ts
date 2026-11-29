@@ -7,6 +7,7 @@ export default defineNuxtConfig({
   modules: [
     '@sfxcode/nuxt-ui-mongocamp',
     '@nuxt/fonts',
+    'evlog/nuxt',
   ],
   $development: {
     runtimeConfig: {
@@ -47,6 +48,15 @@ export default defineNuxtConfig({
       ],
     },
   },
+  // One wide event per server request, plus the `log` of server/plugins. Only /api/** reaches Nitro code worth
+  // logging: the embedded MongoCamp API and the proxy; the SPA shell and assets would only add noise
+  evlog: {
+    env: { service: 'mongocamp-server-management' },
+    include: ['/api/**'],
+    // The browser has nothing to report yet, and the MongoCamp API keeps its own error responses
+    client: false,
+    errorHandler: false,
+  },
   fonts: {
     // The families are declared as --font-sans / --font-mono in main.css
     processCSSVariables: true,
@@ -72,7 +82,7 @@ export default defineNuxtConfig({
     url: useExternalServer ? process.env.MONGOCAMP_URL : '',
     server: {
       enabled: !useExternalServer,
-      config: { CONNECTION_DATABASE: process.env.CONNECTION_DATABASE ?? 'mongocamp-server-management' },
+      config: { CONNECTION_DATABASE: process.env.CONNECTION_DATABASE ?? 'mongocamp' },
     },
     // Server proxy mode only; stays on the server
     apiKey: process.env.MONGOCAMP_API_KEY,
