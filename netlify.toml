@@ -1,5 +1,5 @@
-# The console as a static single-page app (login mode). API key mode needs the Nitro server and its
-# /api/_mongocamp proxy, so it is not available here: use the Docker image for it.
+# The console as a static single-page app (login mode) for an external MongoCamp server. The embedded
+# server and API key mode (the /api/_mongocamp proxy) need the Nitro server: use the Docker image for them.
 #
 # Set MONGOCAMP_URL in the site's environment variables: with a static build it is read while building,
 # and the MongoCamp server has to allow the site's origin (CORS).
@@ -13,6 +13,7 @@
   # Plain static files, whatever Netlify would otherwise detect
   NITRO_PRESET = "static"
   MONGOCAMP_USE_SERVER_PROXY = "false"
+  MONGOCAMP_EXTERNAL = "true"
 
 # Client-side routing: every path not backed by a file opens the app
 [[redirects]]

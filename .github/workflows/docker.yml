@@ -2,7 +2,8 @@ name: docker
 
 # Builds the image on every pull request (nothing is pushed) and publishes it to the GitHub container
 # registry from main and from version tags (v1.2.3). API key mode is decided when the app is built
-# (see the Dockerfile), so there are two images: the default one with login, and a `-proxy` one.
+# (see the Dockerfile), so there are two images: the default one with login, and a `-proxy` one. Both embed the
+# MongoCamp server.
 
 on:
   push:

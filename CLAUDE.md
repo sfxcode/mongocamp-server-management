@@ -9,9 +9,15 @@ MongoCamp Server Management: an admin console for a [MongoCamp](https://github.c
 published Nuxt module `@sfxcode/nuxt-ui-mongocamp`: the module supplies the feature components, API client,
 auth and route guards; this app supplies the layout, theme, navigation additions and English/German strings.
 
-Stack: Nuxt 4 (`app/` directory), SPA only (`ssr: false`), Nuxt UI dashboard components, Tailwind, `@nuxtjs/i18n`,
-pnpm. Nuxt UI, i18n and FormKit all arrive through the module; `package.json` lists only the module, `nuxt` and
-`@nuxt/fonts` (IBM Plex Sans / IBM Plex Mono, named in `main.css`, loading options in `nuxt.config.ts`).
+Stack: Nuxt 4.7 (`app/` directory), SPA only (`ssr: false`), Nitro 3 / h3 2, Nuxt UI dashboard components, Tailwind,
+`@nuxtjs/i18n`, pnpm. Nuxt UI, i18n and FormKit all arrive through the module; `package.json` lists only the module,
+`nuxt`, `nitro` and `h3` (Nitro 3 is the module's peer dependency; Nuxt picks the Nitro major from the app's
+dependencies) and `@nuxt/fonts` (IBM Plex Sans / IBM Plex Mono, named in `main.css`, loading options in `nuxt.config.ts`).
+
+Server baseline: **MongoCamp server 2.2** (`mongocamp-nitro-server` of `@sfxcode/nuxt-mongocamp-server`, via module 2.1).
+By default it runs **embedded** in this app's Nitro at `/api/mongocamp-server`, on the local MongoDB
+(`localhost:27017`, database `mongocamp-server-management`); `MONGOCAMP_EXTERNAL=true` switches to `MONGOCAMP_URL`.
+The module's local checkout (`brain/notes/module-source-repo.md`) has the upgrade notes in `docs/guide/server-2-0.md`.
 
 ## Commands
 
@@ -24,12 +30,14 @@ pnpm lint       # eslint . (lint:fix to apply fixes)
 pnpm typecheck  # nuxt typecheck (vue-tsc; TypeScript stays on 6.x, vue-tsc does not run on 7)
 ```
 
-- `docker build -t mongocamp-server-management .` builds the image (see README, Docker). API key mode is a
-  **build** argument (`MONGOCAMP_USE_SERVER_PROXY`); the server URL and the API key are **runtime** variables
-  (`NUXT_PUBLIC_MONGOCAMP_URL`, `NUXT_MONGOCAMP_API_KEY`). Never add the API key as a build argument or `ENV`.
+- `docker build -t mongocamp-server-management .` builds the image (see README, Docker). External server and API key
+  mode are **build** arguments (`MONGOCAMP_EXTERNAL`, `MONGOCAMP_USE_SERVER_PROXY`); the MongoDB, the admin, the server
+  URL and the API key are **runtime** variables (`NUXT_MONGOCAMP_SERVER_CONNECTION_URI`, `NUXT_CONSOLE_ADMIN_USER_ID` /
+  `NUXT_CONSOLE_ADMIN_PASSWORD`, `NUXT_PUBLIC_MONGOCAMP_URL`, `NUXT_MONGOCAMP_API_KEY`). Never add a key or password
+  as a build argument or `ENV`. `netlify.toml` is a static build and always external.
   `.github/workflows/docker.yml` publishes both variants to ghcr.io (`edge` from main, `X.Y.Z` / `latest` from `vX.Y.Z`
   tags, `-proxy` suffix for API key mode); pull requests only build.
-- Port 3000 is required: the development MongoCamp server only allows that origin (CORS).
+- Port 3000 is required: an external development MongoCamp server only allows that origin (CORS).
 - There is no test suite; check changes with `lint`, `typecheck` and screenshots.
 - Screenshots for visual checks (dev server running, admin login in `.env`, Chrome installed):
   `pnpm shots <outDir> [--themes=light,dark] [--widths=390,1024,1440] [--no-login] <route>…`, or `--all` for
@@ -42,8 +50,10 @@ Copy `.env.example` to `.env`. Never commit `.env`.
 
 | Variable | Purpose |
 |---|---|
-| `MONGOCAMP_URL` | The MongoCamp server |
-| `MONGOCAMP_ADMIN_USER`, `MONGOCAMP_ADMIN_PASSWORD` | Only for `scripts/shots.mjs` |
+| `MONGOCAMP_EXTERNAL` | `true` = client of `MONGOCAMP_URL` instead of the embedded server |
+| `MONGOCAMP_URL` | The external MongoCamp server |
+| `CONNECTION_HOST`, `CONNECTION_PORT`, `CONNECTION_DATABASE` | MongoDB of the embedded server |
+| `MONGOCAMP_ADMIN_USER`, `MONGOCAMP_ADMIN_PASSWORD` | Development admin (an email address): created in the embedded database by `server/plugins/mongocamp-admin.ts`, used by `scripts/shots.mjs` (the environment wins over `.env`) |
 | `MONGOCAMP_USE_SERVER_PROXY` | `true` = API key mode: no login, requests go through `/api/_mongocamp` |
 | `MONGOCAMP_API_KEY` | Key for API key mode; server-side only |
 | `MONGOCAMP_PROXY_SHARED_SECRET` | If set, proxy callers must send it as `x-mongocamp-proxy-secret` |
@@ -54,6 +64,9 @@ Two auth modes, switched in `nuxt.config.ts`:
   The `manager` role (`managerRoles`) only changes what the dashboard says.
 - **Server proxy mode**: no login and no global middleware; the Nitro proxy uses the API key.
   `server/plugins/mongocamp-proxy-guard.ts` hooks `mongocamp-proxy:authorize` to enforce the shared secret.
+
+Server code is Nitro 3: `definePlugin` from `nitro`, `useNitroHooks` from `nitro/app`, `useRuntimeConfig` from
+`nitro/runtime-config`, h3 2 (`event.req.headers.get(...)`); never `nitropack` or `defineNitroPlugin`.
 
 ## Architecture
 
