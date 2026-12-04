@@ -2,6 +2,6 @@ allowBuilds:
   esbuild: false
   vue-demi: false
 minimumReleaseAgeExclude:
-  - '@sfxcode/nuxt-mongocamp-server@2.2.0'
-  - '@sfxcode/nuxt-ui-mongocamp@2.1.0'
-  - '@sfxcode/mongocamp-server-core@2.2.0'
+  - '@sfxcode/nuxt-mongocamp-server@2.2.0 || 3.1.0'
+  - '@sfxcode/nuxt-ui-mongocamp@2.1.0 || 3.0.0'
+  - '@sfxcode/mongocamp-server-core@2.2.0 || 3.1.0'

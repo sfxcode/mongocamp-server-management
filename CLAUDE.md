@@ -14,7 +14,7 @@ Stack: Nuxt 4.7 (`app/` directory), SPA only (`ssr: false`), Nitro 3 / h3 2, Nux
 `nuxt`, `nitro` and `h3` (Nitro 3 is the module's peer dependency; Nuxt picks the Nitro major from the app's
 dependencies), `evlog` (server logging) and `@nuxt/fonts` (IBM Plex Sans / IBM Plex Mono, named in `main.css`, loading options in `nuxt.config.ts`).
 
-Server baseline: **MongoCamp server 2.2** (`mongocamp-nitro-server` of `@sfxcode/nuxt-mongocamp-server`, via module 2.1).
+Server baseline: **MongoCamp server 3.1** (`mongocamp-nitro-server` of `@sfxcode/nuxt-mongocamp-server`, via module 3.0).
 By default it runs **embedded** in this app's Nitro at `/api/mongocamp-server`, on the local MongoDB
 (`localhost:27017`, database `mongocamp-server-management`); `MONGOCAMP_EXTERNAL=true` switches to `MONGOCAMP_URL`.
 The module's local checkout (`brain/notes/module-source-repo.md`) has the upgrade notes in `docs/guide/server-2-0.md`.

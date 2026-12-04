@@ -4,7 +4,7 @@ A designed admin console on top of `@sfxcode/nuxt-ui-mongocamp`: everything the 
 sidebar shell with its own theme, English and German.
 
 It is a normal consumer of the published package (`@sfxcode/nuxt-ui-mongocamp` from npm, listed in `modules`), with
-its own dependencies. Like the module (2.1+), it needs MongoCamp server 2.2 and Nitro 3 (`nitro` in `dependencies`).
+its own dependencies. Like the module (3.0+), it needs MongoCamp server 3.1 and Nitro 3 (`nitro` in `dependencies`).
 
 By default the console **embeds the MongoCamp server**: the API runs inside the app's Nitro at `/api/mongocamp-server`,
 on a MongoDB (`localhost:27017`, database `mongocamp-server-management`). `MONGOCAMP_EXTERNAL=true` makes it a client
