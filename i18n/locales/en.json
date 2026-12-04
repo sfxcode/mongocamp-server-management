@@ -20,6 +20,8 @@
       "databases": "Databases",
       "server": "Server status",
       "settings": "Settings",
+      "maintenance": "Maintenance",
+      "webhooks": "Webhooks",
       "search": "Search",
       "searchHint": "Find a collection, user, role or job",
       "tabData": "Data",
@@ -58,7 +60,9 @@
       "jobsText": "Scheduled background jobs",
       "databasesText": "Databases on this server and their size",
       "serverText": "MongoDB version, load and capabilities",
-      "settingsText": "Cluster and configuration"
+      "settingsText": "Cluster and configuration",
+      "maintenanceText": "Backups and migrations",
+      "webhooksText": "Outbound calls on data changes"
     },
     "testData": {
       "title": "Demo data",

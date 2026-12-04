@@ -120,7 +120,7 @@ object (`log.info({ action: '…', … })`). Never `console.*` in server code. T
     and tabs take that role).
   - Width by content: `full` when the columns depend on the data (documents, files, collections, jobs,
     permission matrix, server overview, admin dashboard); `default` for fixed few-column lists and detail pages
-    (users, roles, role grants, databases, server, settings); `narrow` for single forms (account).
+    (users, roles, role grants, databases, server, settings, maintenance, webhooks); `narrow` for single forms (account).
   - Reload lives in `#actions` as `PageReload`, with `hide-refresh` on the module component, wherever the
     component exposes `refresh()`.
   - Only the server status page refreshes by itself (`auto-refresh="30"`, live load); everything else reloads

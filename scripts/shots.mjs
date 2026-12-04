@@ -20,6 +20,8 @@ const ROUTES = [
   { route: '/secured/admin/overview', role: 'admin', layout: 'default' },
   { route: '/secured/admin/server', role: 'admin', layout: 'default' },
   { route: '/secured/admin/settings', role: 'admin', layout: 'default' },
+  { route: '/secured/admin/maintenance', role: 'admin', layout: 'default' },
+  { route: '/secured/admin/webhooks', role: 'admin', layout: 'default' },
   { route: '/secured/admin/databases', role: 'admin', layout: 'default' },
   { route: '/secured/admin/users', role: 'admin', layout: 'default' },
   { route: '/secured/admin/roles', role: 'admin', layout: 'default' },
